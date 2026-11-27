@@ -43,9 +43,20 @@ export function EnquiryForm({ email }: { email: string }) {
     }
   }
 
+  if (status === "success") {
+    return (
+      <div className="enquiry-success" role="status" aria-live="polite">
+        <p className="enquiry-success-message">Thank you. Your enquiry has been submitted.</p>
+        <button type="button" className="enquiry-reset" onClick={() => setStatus("ready")}>
+          Submit another enquiry
+        </button>
+      </div>
+    );
+  }
+
   return (
     <form className="enquiry-form" aria-label="Contact Lapivus" method="post" onSubmit={sendEnquiry}
-      onChange={() => { if (status === "success" || status === "error") setStatus("ready"); }}>
+      onChange={() => { if (status === "error") setStatus("ready"); }}>
       <fieldset className="enquiry-fields" disabled={status === "loading" || status === "sending"}>
         <input type="hidden" name="_subject" value="New enquiry from the Lapivus website" />
         <input type="text" name="_honey" hidden aria-hidden="true" tabIndex={-1} autoComplete="off" />
@@ -58,7 +69,6 @@ export function EnquiryForm({ email }: { email: string }) {
         <button className="button" type="submit">{status === "sending" ? "Sending…" : "Send enquiry"}</button>
       </fieldset>
       <div className="enquiry-status" role="status" aria-live="polite" aria-atomic="true">
-        {status === "success" && "Thank you. Your enquiry has been submitted."}
         {status === "error" && <>We couldn’t confirm your submission. Please try again or email <a href={`mailto:${email}`}>{email}</a>.</>}
       </div>
       <noscript>Please email <a href={`mailto:${email}`}>{email}</a> to send your enquiry.</noscript>
