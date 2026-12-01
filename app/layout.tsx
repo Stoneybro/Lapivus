@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "@fontsource/dm-sans/latin-400.css";
 import "@fontsource/dm-sans/latin-500.css";
 import "@fontsource/dm-sans/latin-600.css";
-import "@fontsource/instrument-serif/latin-400.css";
 import "./globals.css";
 
 const description = "Lapivus helps international buyers find proprietary data held by businesses and institutions in Nigeria and across West Africa and explore licensing with them.";

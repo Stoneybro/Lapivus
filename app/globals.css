@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { --paper:#fbf9f6; --navy:#20334a; --copper:#985232; --ink:#1d293a; --text:#505763; --line:#d2cdc6; --serif:"Instrument Serif", Georgia, serif; }
+:root { --paper:#fbf9f6; --navy:#20334a; --copper:#985232; --ink:#1d293a; --text:#505763; --line:#d2cdc6; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; scroll-padding-top:28px; }
 body { margin:0; color:var(--ink); background:var(--paper); font-family:"DM Sans",Arial,sans-serif; -webkit-font-smoothing:antialiased; }
@@ -15,9 +15,8 @@ button,a { -webkit-tap-highlight-color:transparent; }
 .skip:focus { transform:translateY(0); }
 .masthead { border-bottom:1px solid var(--line); position:relative; z-index:10; }
 .masthead>.wrap { height:82px; }
-.brand { gap:8px; color:var(--navy); width:max-content; }
-.brand span { font-family:var(--serif); font-size:2.55rem; letter-spacing:-.055em; line-height:1; }
-.brand svg { width:34px; height:34px; }
+.brand { color:var(--navy); width:max-content; }
+.brand svg { width:auto; height:34px; display:block; }
 .nav { display:flex; align-items:center; gap:clamp(24px,2.8vw,48px); }
 .nav a { padding-block:8px; font-weight:500; font-size:.91rem; }
 .nav a:hover, footer a:hover { color:var(--copper); }
@@ -132,13 +131,11 @@ h3 { font-size:clamp(1.35rem,1.64vw,1.85rem); line-height:1.2; letter-spacing:-.
 
 footer { padding:26px 0; }
 footer span:not(.brand span),footer>.wrap>a:last-child { font-size:.82rem; color:var(--text); }
-footer .brand span { font-size:2.1rem; }
-footer .brand svg { width:27px; height:27px; }
+footer .brand svg { height:28px; }
 @media(max-width:800px) {
   .wrap { width:calc(100% - 44px); max-width:640px; }
   .masthead>.wrap { height:66px; }
-  .brand span { font-size:2.2rem; }
-  .brand svg { width:29px; height:29px; }
+  .brand svg { height:28px; }
   .menu-toggle { display:flex; align-items:center; gap:11px; min-height:44px; font-size:.91rem; font-weight:500; }
   .menu-mark { width:19px; height:8px; border-block:1px solid var(--navy); }
   .menu-mark.active { height:0; border-bottom:0; }
